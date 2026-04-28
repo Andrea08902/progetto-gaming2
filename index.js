@@ -14,3 +14,20 @@ function aggiungiGioco(){
     };
     return gioco;
 }
+
+function rimuoviGioco(){
+    const titolo = prompt("Inserisci gioco da rimuovere: ");
+    const lunghezzaPrima = giochi.lenght;
+    giochi = giochi.filter(g=>g.titolo.toLowerCase() !== titolo)
+
+    if(giochi.lenght < lunghezzaPrima){
+        console.log("Gioco rimosso con successo");
+    } else{
+        console.log("Gioco non trovato");
+    }
+}
+
+module.exports = {
+    aggiungiGioco,
+    rimuoviGioco
+}
