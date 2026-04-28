@@ -44,6 +44,8 @@ function rimuoviGioco(){
     }
 }
 
+//funzione che permette il filtraggio dei giochi per piattaforma o genere con input
+
 function filtraGiochi(){
     const tipo = prompt("Filtra per (piattaforma/genere): ")
     const valore = prompt("Valore: ").toLowerCase()
@@ -53,9 +55,24 @@ function filtraGiochi(){
     console.log(risultati)
 }
 
+// ordinamento dei giochi per anno o titolo
+
+function ordinGiochi(){
+    const criterio = prompt("Ordina per (anno/titolo): ")
+
+    if(criterio === "titolo"){
+        giochi.sort((a,b) => a.titolo.localeCompare(b.titolo))
+    }else if(criterio === "anno"){
+        giochi.sort((a,b)=>a.anno - b.anno)
+    }
+
+    mostraGiochi()
+}
+
 module.exports = {
     aggiungiGioco,
     rimuoviGioco,
     mostraGiochi,
     filtraGiochi,
+    ordinGiochi
 }
