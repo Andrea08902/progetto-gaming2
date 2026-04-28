@@ -21,31 +21,41 @@ function aggiungiGioco(){
 function mostraGiochi(){
     if(giochi.length === 0){
         console.log("Nessun gioco presente nella collezione")
+        return
     }
+
+    giochi.forEach((g,i) =>{
+        console.log(`${i} - ${g.titolo} - (${g.piattaforma})`)
+    })
 }
 
 //funzione che permette di rimuovere un gioco dalla collezione con input 
 
 function rimuoviGioco(){
-    const titolo = prompt("Inserisci gioco da rimuovere: ");
-    const lunghezzaPrima = giochi.lenght;
-    giochi = giochi.filter(g=>g.titolo.toLowerCase() !== titolo)
+    mostraGiochi()
 
-    if(giochi.lenght < lunghezzaPrima){
-        console.log("Gioco rimosso con successo");
-    } else{
-        console.log("Gioco non trovato");
+    const indice = prompt("Inserisci gioco da rimuovere: ")
+
+    if(indice>=0 && indice < giochi.length){
+        giochi.splice(indice,1)
+        console.log("Gioco rimosso con successo!!!")
+    }else{
+        console.log("Indice non valido!!!")
     }
 }
 
-function visualizzaCollezione(){
-    giochi.forEach((g,i) => {
-        console.log(`${i} - ${g.titolo} - (${g.piattaforma})`);
-    })
-}    
+function filtraGiochi(){
+    const tipo = prompt("Filtra per (piattaforma/genere): ")
+    const valore = prompt("Valore: ").toLowerCase()
+
+    const risultati = giochi.filter(g=> g[tipo].toLowerCase() === valore)
+
+    console.log(risultati)
+}
 
 module.exports = {
     aggiungiGioco,
     rimuoviGioco,
-    visualizzaCollezione
+    mostraGiochi,
+    filtraGiochi,
 }
